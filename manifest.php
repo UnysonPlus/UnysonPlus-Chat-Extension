@@ -11,7 +11,7 @@ $manifest['description'] = __(
 	'fw'
 );
 
-$manifest['version']     = '1.0.3';
+$manifest['version']     = '1.0.4';
 $manifest['display']     = true;
 $manifest['standalone']  = true;
 
@@ -32,3 +32,14 @@ $manifest['license']      = 'GPL-2.0-or-later';
 $manifest['text_domain']  = 'fw';
 $manifest['requires_php'] = '7.4';
 $manifest['requires_wp']  = '5.8';
+
+/**
+ * Changelog
+ * ---------
+ * 1.0.4 - Extension points for other channels. Filters fw_ext_chat_channels (add, remove
+ *         or reorder channels), fw_ext_chat_settings_fields (add settings to the Chat
+ *         Button tab) and fw_ext_chat_channel_svg (an icon for a custom channel key). A
+ *         channel may be an ACTION instead of a link ({ key, name, action }): it renders
+ *         as a button and fires the `upw-chat:action` DOM event ({ action, trigger }) so
+ *         on-page features such as an assistant window can open from the chat button.
+ */

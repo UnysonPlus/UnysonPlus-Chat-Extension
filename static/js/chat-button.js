@@ -13,7 +13,29 @@
 (function () {
 	'use strict';
 
+	/**
+	 * Action channels (a <button data-upw-chat-action>, e.g. an on-page assistant added through the
+	 * fw_ext_chat_channels filter) don't navigate: clicking one closes the chooser and fires a
+	 * `upw-chat:action` event on document ({ detail: { action, trigger } }) for the code that owns it.
+	 */
+	function initActions() {
+		document.addEventListener( 'click', function ( e ) {
+			var btn = e.target && e.target.closest ? e.target.closest( '.upw-chat [data-upw-chat-action]' ) : null;
+			if ( ! btn ) { return; }
+			e.preventDefault();
+			var chat = btn.closest( '.upw-chat' );
+			if ( chat && chat.classList.contains( 'is-open' ) ) {
+				var t = chat.querySelector( '.upw-chat-toggle' );
+				if ( t ) { t.click(); }
+			}
+			document.dispatchEvent( new CustomEvent( 'upw-chat:action', {
+				detail: { action: btn.getAttribute( 'data-upw-chat-action' ), trigger: btn }
+			} ) );
+		} );
+	}
+
 	function init() {
+		initActions();
 		var chat = document.querySelector( '.upw-chat--multi' );
 		if ( ! chat ) { return; }
 

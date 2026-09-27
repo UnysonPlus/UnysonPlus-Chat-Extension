@@ -47,7 +47,11 @@ class FW_Extension_Chat extends FW_Extension {
 		if ( $file ) {
 			require $file; // sets $options
 		}
-		return $options;
+		/**
+		 * Filters the Chat Button settings. Add fields for a channel of your own to
+		 * $options['chat_button']['inner-options']; read them back with FW_Extension_Chat::get_option().
+		 */
+		return (array) apply_filters( 'fw_ext_chat_settings_fields', $options, $this );
 	}
 
 	/**
@@ -119,7 +123,9 @@ class FW_Extension_Chat extends FW_Extension {
 	}
 
 	/**
-	 * Ordered list of ACTIVE channels. Each: [ key, name, url, external (bool) ].
+	 * Ordered list of ACTIVE channels. Each: [ key, name, url, external (bool) ], or — for a
+	 * channel that opens something on the page instead of a link — [ key, name, action ], which
+	 * renders as a button that fires the `upw-chat:action` DOM event (detail: { action }).
 	 * A channel is skipped when its switch is off or its address/handle is empty.
 	 *
 	 * @return array
@@ -192,7 +198,9 @@ class FW_Extension_Chat extends FW_Extension {
 			}
 		}
 
-		return $out;
+		/** Filters the active chat channels (add, remove or reorder; see the shape above). */
+		$out = apply_filters( 'fw_ext_chat_channels', $out, $this );
+		return is_array( $out ) ? array_values( $out ) : array();
 	}
 
 	/* ------------------------------------------------------------------ *
@@ -295,10 +303,15 @@ class FW_Extension_Chat extends FW_Extension {
 	 * Inline single-path glyph for a channel. Simple icons keep the DOM clean and
 	 * inherit currentColor.
 	 *
-	 * @param string $channel wa|fb|tg|sms|email|custom
+	 * @param string $channel wa|fb|tg|sms|email|custom (or a key a `fw_ext_chat_channel_svg` filter handles)
 	 * @return string
 	 */
 	public function svg( $channel ) {
+		/** Filters a channel's inline icon SVG; return a non-empty string to supply one for a custom channel key. */
+		$custom = apply_filters( 'fw_ext_chat_channel_svg', '', $channel );
+		if ( is_string( $custom ) && $custom !== '' ) {
+			return $custom;
+		}
 		$paths = array(
 			'wa'     => 'M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.4c.1-.2.2-.3.2-.4a.5.5 0 0 0 0-.5l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3A2.8 2.8 0 0 0 6.7 11a5 5 0 0 0 1 2.6 11 11 0 0 0 4.4 3.9c1.6.7 1.9.6 2.3.5a2.5 2.5 0 0 0 1.6-1.1 2 2 0 0 0 .1-1.1c0-.1-.2-.2-.4-.3z',
 			'fb'     => 'M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.1 10-9.3S17.5 2 12 2zm1 12.5-2.6-2.7-4.9 2.7 5.4-5.7 2.6 2.7 4.8-2.7-5.3 5.7z',

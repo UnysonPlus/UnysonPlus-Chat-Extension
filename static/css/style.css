@@ -92,3 +92,6 @@
 @media print {
 	.upw-chat { display: none !important; }
 }
+
+/* Action channels (buttons) look exactly like the link channels. */
+button.upw-chat-item { width: 100%; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; }
