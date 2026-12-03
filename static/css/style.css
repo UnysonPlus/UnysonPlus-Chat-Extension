@@ -21,8 +21,8 @@
 	align-items: center;
 	gap: 0.45rem;
 	padding: 0.7rem 1rem;
-	background-color: var(--color-primary, #2f74e6);
-	color: #ffffff;
+	background-color: var(--upw-chat-accent, var(--color-primary, #2f74e6));
+	color: var(--upw-chat-on-accent, #ffffff);
 	border: 0;
 	border-radius: 999px;
 	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
@@ -38,7 +38,7 @@
 .upw-chat-float:focus-visible {
 	transform: translateY(-2px) scale(1.03);
 	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-	color: #ffffff;
+	color: var(--upw-chat-on-accent, #ffffff);
 }
 .upw-chat-float__icon { display: inline-flex; transition: transform 0.2s ease; }
 .upw-chat-float__icon svg { display: block; width: 1.25em; height: 1.25em; }
@@ -79,7 +79,7 @@
 }
 .upw-chat-item:hover,
 .upw-chat-item:focus-visible { background-color: rgba(0, 0, 0, 0.06); }
-.upw-chat-item__icon { display: inline-flex; color: var(--color-primary, #2f74e6); }
+.upw-chat-item__icon { display: inline-flex; color: var(--upw-chat-accent, var(--color-primary, #2f74e6)); }
 .upw-chat-item__icon svg { display: block; width: 1.2em; height: 1.2em; }
 .upw-chat-item--wa .upw-chat-item__icon { color: #25d366; }
 .upw-chat-item--fb .upw-chat-item__icon { color: #0084ff; }
@@ -95,3 +95,278 @@
 
 /* Action channels (buttons) look exactly like the link channels. */
 button.upw-chat-item { width: 100%; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; }
+
+/* ======================================================================
+ * Live chat window (.upw-chat--live). Colours follow the button
+ * (--upw-chat-accent / --upw-chat-on-accent), which default to the
+ * theme's primary colour.
+ * ==================================================================== */
+.upw-chat--live {
+	--upw-live-accent: var(--upw-chat-accent, var(--color-primary, #2f74e6));
+	--upw-live-on-accent: var(--upw-chat-on-accent, #ffffff);
+	--upw-live-bg: #ffffff;
+	--upw-live-text: #1c1e22;
+	--upw-live-muted: #5f6266;
+	--upw-live-soft: #f1f3f5;
+	--upw-live-line: #e3e6ea;
+}
+
+.upw-live {
+	position: absolute;
+	bottom: calc(100% + 0.75rem);
+	display: flex;
+	flex-direction: column;
+	width: min(370px, calc(100vw - 2rem));
+	height: min(560px, calc(100vh - 7rem));
+	height: min(560px, calc(100dvh - 7rem));
+	background: var(--upw-live-bg);
+	color: var(--upw-live-text);
+	border-radius: 16px;
+	box-shadow: 0 24px 60px rgba(17, 24, 39, 0.22), 0 2px 8px rgba(17, 24, 39, 0.08);
+	overflow: hidden;
+	font-size: 0.92rem;
+	line-height: 1.45;
+	text-align: left;
+	opacity: 0;
+	transform: translateY(10px) scale(0.98);
+	transform-origin: bottom right;
+	transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.upw-live[hidden] { display: none; }
+.upw-chat--right .upw-live { right: 0; }
+.upw-chat--left .upw-live { left: 0; transform-origin: bottom left; }
+.upw-chat--live.is-open .upw-live { opacity: 1; transform: none; }
+
+.upw-live__head {
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+	padding: 0.9rem 0.8rem 0.9rem 1rem;
+	background: var(--upw-live-accent);
+	color: var(--upw-live-on-accent);
+}
+.upw-live__avatar {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 2.4rem;
+	height: 2.4rem;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.18);
+}
+.upw-live__avatar svg { width: 1.25rem; height: 1.25rem; }
+.upw-live__heading { display: flex; flex-direction: column; min-width: 0; }
+.upw-live__title { font-size: 1rem; font-weight: 700; line-height: 1.25; }
+.upw-live__sub { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; opacity: 0.92; }
+.upw-live__dot { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #9ff0c9; box-shadow: 0 0 0 3px rgba(159, 240, 201, 0.25); }
+.upw-live__close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: 2.2rem;
+	height: 2.2rem;
+	margin-left: auto;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+.upw-live__close svg { width: 1.2rem; height: 1.2rem; }
+.upw-live__close:hover { background: rgba(255, 255, 255, 0.16); }
+
+.upw-live__log {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	padding: 1rem;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	background: var(--upw-live-bg);
+}
+.upw-live__msg { display: flex; flex-direction: column; max-width: 84%; }
+.upw-live__msg--agent { align-self: flex-start; }
+.upw-live__msg--visitor { align-self: flex-end; align-items: flex-end; }
+.upw-live__bubble {
+	padding: 0.55rem 0.85rem;
+	border-radius: 16px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.upw-live__msg--agent .upw-live__bubble { background: var(--upw-live-soft); border-bottom-left-radius: 5px; }
+.upw-live__msg--visitor .upw-live__bubble { background: var(--upw-live-accent); color: var(--upw-live-on-accent); border-bottom-right-radius: 5px; }
+.upw-live__meta { margin-top: 0.2rem; padding: 0 0.3rem; color: var(--upw-live-muted); font-size: 0.72rem; }
+.upw-live__msg.is-pending { opacity: 0.6; }
+.upw-live__msg.is-failed .upw-live__bubble { background: #fbe9ea; color: #8a1c22; }
+.upw-live__note { align-self: center; max-width: 92%; padding: 0.35rem 0.7rem; border-radius: 999px; background: var(--upw-live-soft); color: var(--upw-live-muted); font-size: 0.78rem; text-align: center; }
+.upw-live__note--ok { background: #e9fff6; color: #0b6b55; }
+.upw-live__note--error { background: #fbe9ea; color: #8a1c22; border-radius: 10px; }
+
+.upw-live__email {
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+	padding: 0.8rem;
+	border: 1px solid var(--upw-live-line);
+	border-radius: 12px;
+	background: var(--upw-live-bg);
+}
+.upw-live__email-text { margin: 0 0 0.15rem; font-size: 0.84rem; }
+.upw-live__field {
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	padding: 0.5rem 0.7rem;
+	border: 1px solid var(--upw-live-line);
+	border-radius: 8px;
+	background: #ffffff;
+	color: var(--upw-live-text);
+	font: inherit;
+	font-size: 0.86rem;
+}
+.upw-live__email-error { margin: 0; color: #b42318; font-size: 0.8rem; }
+.upw-live__email-error[hidden] { display: none; }
+.upw-live__email-actions { display: flex; gap: 0.5rem; align-items: center; }
+.upw-live__email-save {
+	padding: 0.45rem 0.9rem;
+	border: 0;
+	border-radius: 999px;
+	background: var(--upw-live-accent);
+	color: var(--upw-live-on-accent);
+	font: inherit;
+	font-size: 0.84rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+.upw-live__email-skip { padding: 0.45rem 0.4rem; border: 0; background: none; color: var(--upw-live-muted); font: inherit; font-size: 0.82rem; cursor: pointer; }
+
+.upw-live__form {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0.7rem 0.75rem;
+	border-top: 1px solid var(--upw-live-line);
+}
+.upw-live__input {
+	box-sizing: border-box;
+	flex: 1;
+	min-width: 0;
+	height: 2.5rem;
+	min-height: 2.5rem;
+	max-height: 120px;
+	margin: 0;
+	padding: 0.6rem 0.9rem;
+	border: 1px solid var(--upw-live-line);
+	border-radius: 20px;
+	background: var(--upw-live-soft);
+	color: var(--upw-live-text);
+	font: inherit;
+	line-height: 1.3;
+	resize: none;
+	box-shadow: none;
+}
+.upw-live__input:focus { outline: none; border-color: var(--upw-live-accent); background: #ffffff; }
+.upw-live__send {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--upw-live-accent);
+	color: var(--upw-live-on-accent);
+	cursor: pointer;
+	transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.upw-live__send svg { width: 1.15rem; height: 1.15rem; }
+.upw-live__send:hover { transform: scale(1.06); }
+.upw-live__send:disabled { opacity: 0.55; cursor: default; transform: none; }
+.upw-live__hp,
+.upw-live__sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+.upw-live__channels {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.55rem 0.75rem 0.7rem;
+	background: var(--upw-live-soft);
+	border-top: 1px solid var(--upw-live-line);
+}
+.upw-live__channels-label { margin-right: 0.15rem; color: var(--upw-live-muted); font-size: 0.76rem; }
+.upw-live__channels .upw-chat-item {
+	gap: 0.35rem;
+	width: auto;
+	padding: 0.3rem 0.6rem;
+	border: 1px solid var(--upw-live-line);
+	border-radius: 999px;
+	background: #ffffff;
+	color: var(--upw-live-text);
+	font-size: 0.78rem;
+}
+.upw-live__channels .upw-chat-item:hover,
+.upw-live__channels .upw-chat-item:focus-visible { background: #ffffff; border-color: var(--upw-live-accent); }
+.upw-live__channels .upw-chat-item__icon svg { width: 1em; height: 1em; }
+
+.upw-live button:focus-visible,
+.upw-live a:focus-visible,
+.upw-live input:focus-visible { outline: 2px solid var(--upw-live-accent); outline-offset: 2px; }
+.upw-live__head button:focus-visible { outline-color: var(--upw-live-on-accent); }
+
+/* Unread replies while the window is closed. */
+.upw-live-toggle { position: relative; }
+.upw-live-toggle__badge {
+	position: absolute;
+	top: -0.35rem;
+	right: -0.25rem;
+	min-width: 1.25rem;
+	height: 1.25rem;
+	padding: 0 0.3rem;
+	border-radius: 999px;
+	background: #e5484d;
+	color: #ffffff;
+	font-size: 0.7rem;
+	font-weight: 700;
+	line-height: 1.25rem;
+	text-align: center;
+	box-shadow: 0 0 0 2px #ffffff;
+}
+.upw-live-toggle__badge[hidden] { display: none; }
+
+/* Phones: the window spans the screen above the button. */
+@media (max-width: 520px) {
+	.upw-live {
+		position: fixed;
+		left: 0.5rem;
+		right: 0.5rem;
+		bottom: calc(5rem + var(--stack-position, 0) * var(--stack-step, 56px));
+		width: auto;
+		height: min(560px, calc(100vh - 6.5rem));
+		height: min(560px, calc(100dvh - 6.5rem));
+	}
+	.upw-chat--right .upw-live,
+	.upw-chat--left .upw-live { left: 0.5rem; right: 0.5rem; }
+	.upw-live__input { font-size: 16px; } /* no zoom-on-focus in iOS Safari */
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.upw-live,
+	.upw-live__send,
+	.upw-chat-float { transition: none; }
+}

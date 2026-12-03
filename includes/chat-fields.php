@@ -5,11 +5,11 @@
 /**
  * Chat extension — settings fields.
  *
- * Returns the `chat_button` multi container (a storage bucket, like the theme's
- * scroll-to-top `misc_scroll_top`) with all the button + per-channel options. This
- * array is injected as a sub-tab into Theme Settings → Site-wide UX by the extension
- * class (both the engine-inactive theme path and the engine-active path), so the
- * values are stored theme-scoped and read via FW_Extension_Chat::get_option().
+ * Returns the `chat_button` multi container with every button, channel and live chat
+ * option (the shape other extensions extend through `fw_ext_chat_settings_fields`).
+ * FW_Extension_Chat::get_settings_tabs() splits the leaves into the tabs of
+ * Chat → Settings; values are stored site-wide in the extension's settings
+ * and read with FW_Extension_Chat::get_option().
  *
  * @var array $options
  */
@@ -23,7 +23,7 @@ $options = [
 			/* ---- Global button settings ---- */
 			'chat_enable' => [
 				'label' => __( 'Enable', 'fw' ),
-				'desc'  => __( 'Show a floating chat / contact button on every page. Turn on at least one channel below for it to appear.', 'fw' ),
+				'desc'  => __( 'Show a floating chat / contact button on every page. It appears once Live chat or at least one channel is turned on.', 'fw' ),
 				'type'  => 'switch',
 				'value' => 'no',
 			],
@@ -78,7 +78,7 @@ $options = [
 			],
 			'chat_fb_username' => [
 				'label' => __( 'Messenger username', 'fw' ),
-				'desc'  => __( 'Your Facebook page username (the part after facebook.com/), e.g. casauluwatu.', 'fw' ),
+				'desc'  => __( 'Your Facebook page username (the part after facebook.com/), e.g. john-doe.', 'fw' ),
 				'type'  => 'text',
 				'value' => '',
 			],
@@ -148,6 +148,72 @@ $options = [
 				'desc'  => __( 'Full URL (https://…) or protocol link (tel:, viber://…).', 'fw' ),
 				'type'  => 'text',
 				'value' => '',
+			],
+
+			/* ---- Live chat (on your own site) ---- */
+			'chat_live_enable' => [
+				'label' => __( 'Live chat', 'fw' ),
+				'desc'  => __( 'Turn the button into a chat window on your site: visitors type a message and your team answers it from Chat → Inbox. The channels on the Channels tab are still offered under the message box ("Or chat through").', 'fw' ),
+				'type'  => 'switch',
+				'value' => 'no',
+			],
+			'chat_live_title' => [
+				'label' => __( 'Window title', 'fw' ),
+				'type'  => 'text',
+				'value' => __( 'Chat with us', 'fw' ),
+			],
+			'chat_live_subtitle' => [
+				'label' => __( 'Reply time', 'fw' ),
+				'desc'  => __( 'Shown under the title, e.g. "We usually reply within a few hours".', 'fw' ),
+				'type'  => 'text',
+				'value' => __( 'We usually reply within a few hours', 'fw' ),
+			],
+			'chat_live_greeting' => [
+				'label' => __( 'Greeting', 'fw' ),
+				'desc'  => __( 'The first message visitors see in the window.', 'fw' ),
+				'type'  => 'textarea',
+				'value' => __( 'Hi! Send us a message and we will answer right here.', 'fw' ),
+			],
+			'chat_live_channels_label' => [
+				'label' => __( 'Other channels label', 'fw' ),
+				'desc'  => __( 'Text before the WhatsApp / Messenger / email icons under the message box.', 'fw' ),
+				'type'  => 'text',
+				'value' => __( 'Or chat through', 'fw' ),
+			],
+			'chat_live_ask_email' => [
+				'label'   => __( 'Ask for an email address', 'fw' ),
+				'desc'    => __( 'So you can answer a visitor who has already left: your reply is emailed to them.', 'fw' ),
+				'type'    => 'radio',
+				'value'   => 'away',
+				'choices' => [
+					'away'   => __( 'When nobody has the inbox open, or no reply comes within 2 minutes', 'fw' ),
+					'always' => __( 'After the first message, always', 'fw' ),
+					'never'  => __( 'Never', 'fw' ),
+				],
+			],
+			'chat_live_notify' => [
+				'label' => __( 'Email me about new messages', 'fw' ),
+				'desc'  => __( 'At most one email per conversation every 15 minutes, and none while someone has the inbox open.', 'fw' ),
+				'type'  => 'switch',
+				'value' => true,
+			],
+			'chat_live_notify_email' => [
+				'label' => __( 'Send them to', 'fw' ),
+				'desc'  => __( 'Leave empty to use the site\'s admin email address. Replies emailed to visitors use it as the reply-to address.', 'fw' ),
+				'type'  => 'text',
+				'value' => '',
+			],
+			'chat_live_store_ip' => [
+				'label' => __( 'Keep visitors\' IP addresses', 'fw' ),
+				'desc'  => __( 'Shown in the inbox next to "Visitor 12" (partly hidden until you click it). Helps spot repeat visitors and spam.', 'fw' ),
+				'type'  => 'switch',
+				'value' => true,
+			],
+			'chat_live_retention' => [
+				'label' => __( 'Delete conversations after (days)', 'fw' ),
+				'desc'  => __( 'Counted from the last message. 0 keeps them until you delete them.', 'fw' ),
+				'type'  => 'text',
+				'value' => '90',
 			],
 		],
 	],
