@@ -454,6 +454,19 @@ class FW_Extension_Chat extends FW_Extension {
 		$position = ( $position === 'left' ) ? 'left' : 'right';
 		$label    = trim( (string) $this->get_option( 'chat_label', '' ) );
 
+		// The email channel's address is already scrambled with antispambot(). Behind Cloudflare,
+		// Email Obfuscation would scramble it again and add its decoder script to every page in
+		// the <head>, where it blocks the first paint. These markers tell it to leave the widget alone.
+		echo "<!--email_off-->\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		$this->render_widget( $position, $label );
+		echo "<!--/email_off-->\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	/**
+	 * @param string $position 'left' | 'right'.
+	 * @param string $label    Button label (may be empty).
+	 */
+	private function render_widget( $position, $label ) {
 		if ( $this->live_enabled() ) {
 			echo $this->render_view( 'live', array( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				'channels'       => $this->get_channels(),
